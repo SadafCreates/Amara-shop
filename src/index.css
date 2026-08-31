@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Work Sans', sans-serif;
+  background-color: #F6F1E7;
+}
+
+::selection {
+  background: #16241C;
+  color: #F6F1E7;
+}
+
+/* thin scrollbar for cart drawer */
+.thin-scroll::-webkit-scrollbar { width: 6px; }
+.thin-scroll::-webkit-scrollbar-thumb { background: #DCD2BC; border-radius: 999px; }
+
+.marquee-track {
+  animation: marquee 22s linear infinite;
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  * { transition: none !important; animation-duration: 0.001ms !important; }
+}
+
+:focus-visible {
+  outline: 2px solid #B8924F;
+  outline-offset: 3px;
+}
